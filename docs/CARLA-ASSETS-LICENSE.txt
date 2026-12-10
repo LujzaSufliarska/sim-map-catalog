@@ -1,0 +1,12 @@
+CARLA Simulator content assets, CARLA 0.9.15
+Source: https://bitbucket.org/carla-simulator/carla-content
+Commit: c5101a5b22a16bd4d66eb0e239b8f405d893dc82
+
+This work is licensed under the Creative Commons Attribution 4.0
+International License. To view a copy of this license, visit
+https://creativecommons.org/licenses/by/4.0/ or send a letter to
+Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+
+TrafficVR prepares an independent client scene from the original geometry,
+with client collision settings and dynamic lighting. This notice accompanies
+the original CARLA content license and attribution.

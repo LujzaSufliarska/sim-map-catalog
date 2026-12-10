@@ -1,0 +1,15 @@
+{
+  "FIIT-Height": {
+    "title": "FIIT Height",
+    "description": "A Bratislava campus and surrounding hillside streets. This release uses preview materials in three places.",
+    "preview": "previews/fiit-height.png",
+    "preview_fit": "contain",
+    "alt": "FIIT Height road network drawn from the source OpenDRIVE map"
+  },
+  "Town10HD_Opt": {
+    "title": "Town10HD",
+    "description": "The CARLA downtown streets used for pedestrian connection, spawn and walking tests.",
+    "preview": "previews/town10hd.png",
+    "alt": "Sidewalk and city streets of Town10HD in the packaged client"
+  }
+}

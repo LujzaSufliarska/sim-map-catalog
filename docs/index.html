@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse downloadable AIL DrivingSim pedestrian worlds and their compatible map releases.">
+  <title>Pedestrian Map Catalog · AIL DrivingSim</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>AIL DrivingSim</a>
+    <a class="quiet-link" href="catalog.json">View catalog JSON <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Pedestrian<br>Map Catalog</h1>
+        <p>Browse walks for AIL DrivingSim. Use the same catalog in the Pedestrian client to install the revision required by your bridge.</p>
+        <p><a class="quiet-link" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-windows-x86_64">Download the Windows Pedestrian client <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="catalog-address">
+        <label for="catalog-url">Catalog URL for the Pedestrian client</label>
+        <input id="catalog-url" readonly spellcheck="false">
+        <button id="copy-url" type="button">Copy catalog URL</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </section>
+    <section class="library" aria-labelledby="maps-title">
+      <div class="library-header">
+        <div><h2 id="maps-title">Available maps</h2><p id="result-count" aria-live="polite">Loading map catalog…</p></div>
+        <div class="search"><label for="map-search">Search maps</label><input id="map-search" type="search" placeholder="Search by map name or revision"></div>
+      </div>
+      <div id="map-list" class="map-grid"></div>
+      <p id="catalog-message" class="catalog-message" role="status" hidden></p>
+    </section>
+  </main>
+  <footer>
+    <p>Map revisions are selected by the simulator bridge. Download a matching release in the Pedestrian client.</p>
+    <a href="CARLA-ASSETS-LICENSE.txt">CARLA asset license</a>
+  </footer>
+  <template id="map-card">
+    <article class="map-card">
+      <div class="map-image"><img loading="lazy" decoding="async" hidden></div>
+      <div class="map-body">
+        <div class="map-heading"><h3></h3><span class="platform"></span></div>
+        <p class="map-description"></p>
+        <dl class="map-facts">
+          <div><dt>Map revision</dt><dd class="revision"></dd></div>
+          <div><dt>Package</dt><dd class="version"></dd></div>
+          <div><dt>Download with dependencies</dt><dd class="size"></dd></div>
+        </dl>
+        <details class="releases"><summary>Versions &amp; files</summary><div class="release-list"></div></details>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

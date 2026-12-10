@@ -1,0 +1,17 @@
+{
+  "maps": {
+    "Town10HD_Opt": {
+      "carla_maps": [
+        "Town10HD_Opt",
+        "Town10HD"
+      ],
+      "source_level": "/Game/Carla/Maps/Town10HD_Opt",
+      "client_level": "/Game/TrafficVR/Worlds/Town10HD",
+      "revision": "carla-0.9.15-c5101a5-Town10HD-v1",
+      "client_lighting": {
+        "sky_intensity": 1.0,
+        "directional_intensity": 10.0
+      }
+    }
+  }
+}

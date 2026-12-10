@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "client_release": "pedestrian-1",
+  "sdk_version": "1.0.0",
+  "engine": "4.26.2-15973114",
+  "carla_version": "0.9.15",
+  "platform": "Windows",
+  "architecture": "x86_64",
+  "kind": "map",
+  "map_id": "Town10HD_Opt",
+  "map_revision": "carla-0.9.15-c5101a5-Town10HD-v1",
+  "package_version": "1.0.0",
+  "display_name": "Town10HD",
+  "content_root": "/Game/TrafficVR/Worlds",
+  "client_level": "/Game/TrafficVR/Worlds/Town10HD",
+  "dependencies": [
+    {
+      "map_id": "carla-town10hd",
+      "map_revision": "aa9d99adba6b8d208193",
+      "package_version": "1.0.0"
+    },
+    {
+      "map_id": "carla-static",
+      "map_revision": "883929337a41586ad65f",
+      "package_version": "1.0.0"
+    }
+  ],
+  "files": [
+    {
+      "name": "Town10HD_Opt-Windows-001.pak",
+      "url": "https://github.com/LujzaSufliarska/sim-map-catalog/releases/download/Town10HD_Opt-carla-0.9.15-c5101a5-Town10HD-v1-1.0.0-Windows-x86_64/Town10HD_Opt-Windows-001.pak",
+      "bytes": 5831250,
+      "sha256": "7224e479cc972691e1912a106ebad61b41db1be322f10c8cb29ee63d398668ef"
+    }
+  ],
+  "changelog": "First standalone package of the existing pedestrian test level.",
+  "attributions": "CARLA simulator environment assets. See the CARLA assets license."
+}
