@@ -2,18 +2,22 @@
 
 Browse [the available maps](https://lujzasufliarska.github.io/sim-map-catalog/). The website and the Pedestrian client use the [same catalog](https://lujzasufliarska.github.io/sim-map-catalog/catalog.json).
 
-## Play on Windows
+## Download the Pedestrian client
 
-1. Download the [Pedestrian base client](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-windows-x86_64) and both common PAKs. Follow the extraction steps in the release notes.
-2. Run `start_pedestrian.cmd`. Open **Browse maps**, enter the catalog URL below, and choose **Refresh maps**.
-3. When the driver starts a simulator drive, enter the bridge address and port and choose **Check connection**.
-4. Install the map revision offered for that server. Choose a spawn and select **Connect**.
+- [Windows x64](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-windows-x86_64) — Download the full ZIP, extract it, and run `start_pedestrian.cmd`. The ZIP includes the client and both common PAKs.
+- [Linux x64 preview](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-linux-x86_64) — Download and extract both ZIPs into the same folder. Run `sh start_pedestrian.sh`. The launcher verifies and assembles the included Town10HD PAK on the first run.
+
+## Connect
+
+1. On Windows, open **Browse maps**, enter the catalog URL below, and choose **Refresh maps**. The Linux preview includes Town10HD.
+2. When the driver starts a simulator drive, enter the bridge address and port and choose **Check connection**.
+3. Install the requested compatible map if prompted. Choose a spawn and select **Connect**.
 
 ```text
 https://lujzasufliarska.github.io/sim-map-catalog/catalog.json
 ```
 
-Town10HD is the CARLA test map. The current base and map packages target Windows x64.
+Town10HD is the CARLA test map. FIIT Height in the public catalog currently has a Windows map PAK.
 
 ## Release a new map
 
