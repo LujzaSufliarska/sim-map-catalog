@@ -1,0 +1,19 @@
+{
+  "maps": {
+    "Town01": {
+      "carla_maps": [
+        "Town01",
+        "Town01_Opt"
+      ],
+      "revision": "town01-2b29babed7fc",
+      "client_level": "/Game/PedestrianMaps/Town01/Town01_713fae5276bb",
+      "spawn_position_m": [
+        384.59000000000003,
+        0.02,
+        0.9996234130859375
+      ],
+      "spawn_yaw_deg": 0.0,
+      "opendrive_sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709"
+    }
+  }
+}

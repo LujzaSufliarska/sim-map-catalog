@@ -1,0 +1,19 @@
+{
+  "maps": {
+    "Town04": {
+      "carla_maps": [
+        "Town04",
+        "Town04_Opt"
+      ],
+      "revision": "town04-7dd727fcf7c5",
+      "client_level": "/Game/PedestrianMaps/Town04/Town04_b1668cf8348e",
+      "spawn_position_m": [
+        213.3595703125,
+        -309.60898437500003,
+        1.0043487548828125
+      ],
+      "spawn_yaw_deg": 0.0,
+      "opendrive_sha256": "4dddd1560ab7812b0e89cd4a523d8b6f2b93947eafb496d9eeb83cc772116c85"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "client_release": "pedestrian-1.1",
+  "sdk_version": "1.0.0",
+  "engine": "4.26.2-15973114",
+  "carla_version": "0.9.15",
+  "platform": "Windows",
+  "architecture": "x86_64",
+  "dependencies": [
+    {
+      "map_id": "carla-static",
+      "map_revision": "f68f6d361a3bbc1c6429",
+      "package_version": "1.0.1"
+    }
+  ],
+  "files": [
+    {
+      "name": "Town01-Windows-001.zip",
+      "url": "https://github.com/LujzaSufliarska/sim-map-catalog/releases/download/Town01-town01-2b29babed7fc-1.0.0-Windows-x86_64/Town01-Windows-001.zip",
+      "bytes": 17407917,
+      "sha256": "58fdb62571f88f6231f413ab78a21083376db3064d7eba304271d3a7247f0206",
+      "payload": {
+        "name": "Town01-Windows-001.pak",
+        "bytes": 17407775,
+        "sha256": "e606d96f8a9c9127a1c22cfa95788351ee862bf52d6ef8799dbe9e7c7b05a60f"
+      }
+    }
+  ],
+  "map_id": "Town01",
+  "map_revision": "town01-2b29babed7fc",
+  "package_version": "1.0.0",
+  "kind": "map",
+  "display_name": "Town01",
+  "content_root": "/Game/PedestrianMaps/Town01",
+  "client_level": "/Game/PedestrianMaps/Town01/Town01_713fae5276bb",
+  "changelog": "Initial pedestrian package for the official CARLA 0.9.15 Town01 map.",
+  "attributions": "CARLA simulator environment assets. See the CARLA assets license.",
+  "preview_materials": false
+}

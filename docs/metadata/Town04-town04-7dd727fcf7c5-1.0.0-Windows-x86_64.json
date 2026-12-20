@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "client_release": "pedestrian-1.1",
+  "sdk_version": "1.0.0",
+  "engine": "4.26.2-15973114",
+  "carla_version": "0.9.15",
+  "platform": "Windows",
+  "architecture": "x86_64",
+  "dependencies": [
+    {
+      "map_id": "carla-static",
+      "map_revision": "f68f6d361a3bbc1c6429",
+      "package_version": "1.0.1"
+    }
+  ],
+  "files": [
+    {
+      "name": "Town04-Windows-001.zip",
+      "url": "https://github.com/LujzaSufliarska/sim-map-catalog/releases/download/Town04-town04-7dd727fcf7c5-1.0.0-Windows-x86_64/Town04-Windows-001.zip",
+      "bytes": 52122312,
+      "sha256": "bf59d64aaefdcfc6407cdb95563c0684f59e9e3de05522eab769f5875e07086f",
+      "payload": {
+        "name": "Town04-Windows-001.pak",
+        "bytes": 52122170,
+        "sha256": "33388c27ac243a9e937aa47b371a8c5cf3f891ea5fa0cff3b4a541d502a3859c"
+      }
+    }
+  ],
+  "map_id": "Town04",
+  "map_revision": "town04-7dd727fcf7c5",
+  "package_version": "1.0.0",
+  "kind": "map",
+  "display_name": "CARLA Town 04",
+  "content_root": "/Game/PedestrianMaps/Town04",
+  "client_level": "/Game/PedestrianMaps/Town04/Town04_b1668cf8348e",
+  "changelog": "Initial pedestrian package for the CARLA 0.9.15 Town04 map.",
+  "attributions": "CARLA simulator content, CARLA 0.9.15.",
+  "preview_materials": false
+}

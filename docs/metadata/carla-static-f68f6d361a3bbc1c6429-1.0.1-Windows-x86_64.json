@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "map_id": "carla-static",
+  "content_root": "/Game/Carla",
+  "client_release": "pedestrian-1.1",
+  "sdk_version": "1.0.0",
+  "engine": "4.26.2-15973114",
+  "carla_version": "0.9.15",
+  "platform": "Windows",
+  "architecture": "x86_64",
+  "kind": "shared",
+  "display_name": "Shared CARLA assets",
+  "map_revision": "f68f6d361a3bbc1c6429",
+  "package_version": "1.0.1",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "carla-static-Windows-001.zip",
+      "url": "https://github.com/LujzaSufliarska/sim-map-catalog/releases/download/carla-static-f68f6d361a3bbc1c6429-1.0.1-Windows-x86_64/carla-static-Windows-001.zip",
+      "bytes": 797958872,
+      "sha256": "d9fe1a313d2563f2bcd0db6f8a4cdd04dae4a1c8aef781b71ff139eaa5d725b4",
+      "payload": {
+        "name": "carla-static-Windows-001.pak",
+        "bytes": 797958718,
+        "sha256": "a6b8f9aef3170bad1fb8af43664713540ced4eb13ef4a313d697a3966997672c"
+      }
+    },
+    {
+      "name": "carla-static-Windows-002.zip",
+      "url": "https://github.com/LujzaSufliarska/sim-map-catalog/releases/download/carla-static-f68f6d361a3bbc1c6429-1.0.1-Windows-x86_64/carla-static-Windows-002.zip",
+      "bytes": 845390204,
+      "sha256": "8dc6e6a961b01f8659f514b26dd66d8f02350ab61d0291ab161f477eff0afd19",
+      "payload": {
+        "name": "carla-static-Windows-002.pak",
+        "bytes": 845390050,
+        "sha256": "94329bbf1a85b16960b7cbf703125930541f5c5168829a1c7b17dfe2400ce17f"
+      }
+    },
+    {
+      "name": "carla-static-Windows-003.zip",
+      "url": "https://github.com/LujzaSufliarska/sim-map-catalog/releases/download/carla-static-f68f6d361a3bbc1c6429-1.0.1-Windows-x86_64/carla-static-Windows-003.zip",
+      "bytes": 467861794,
+      "sha256": "b10abc3d04b0b792afb2b601bea9430d68aaae6e52cc6265df761fce8f1ccd43",
+      "payload": {
+        "name": "carla-static-Windows-003.pak",
+        "bytes": 467861640,
+        "sha256": "b649c8e081a10c703c7ddd0d6ebea68a0b9c612ee3b85bcac2d32d209ac20443"
+      }
+    }
+  ]
+}

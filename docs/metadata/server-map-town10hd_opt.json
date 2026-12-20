@@ -1,0 +1,19 @@
+{
+  "maps": {
+    "Town10HD_Opt": {
+      "carla_maps": [
+        "Town10HD",
+        "Town10HD_Opt"
+      ],
+      "revision": "town10hd_opt-452bf00082c7",
+      "client_level": "/Game/PedestrianMaps/Town10HD_Opt/Town10HD_Opt_f5a5917a5f1c",
+      "spawn_position_m": [
+        104.68,
+        -9.370000000000001,
+        1.000199966430664
+      ],
+      "spawn_yaw_deg": 0.0,
+      "opendrive_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7"
+    }
+  }
+}

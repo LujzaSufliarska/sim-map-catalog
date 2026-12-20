@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "client_release": "pedestrian-1.1",
+  "sdk_version": "1.0.0",
+  "engine": "4.26.2-15973114",
+  "carla_version": "0.9.15",
+  "platform": "Windows",
+  "architecture": "x86_64",
+  "dependencies": [
+    {
+      "map_id": "carla-static",
+      "map_revision": "f68f6d361a3bbc1c6429",
+      "package_version": "1.0.1"
+    }
+  ],
+  "files": [
+    {
+      "name": "Town10HD_Opt-Windows-001.zip",
+      "url": "https://github.com/LujzaSufliarska/sim-map-catalog/releases/download/Town10HD_Opt-town10hd_opt-452bf00082c7-1.0.0-Windows-x86_64/Town10HD_Opt-Windows-001.zip",
+      "bytes": 5833242,
+      "sha256": "f5f3412f12b1409aece695259fb5a065ef703fb23eacc5108ce1c540b762f52a",
+      "payload": {
+        "name": "Town10HD_Opt-Windows-001.pak",
+        "bytes": 5833088,
+        "sha256": "fd7cf94ac53d737a753f01e3004d7337a75b10561d7f8942d933b2e95a52a3e2"
+      }
+    }
+  ],
+  "map_id": "Town10HD_Opt",
+  "map_revision": "town10hd_opt-452bf00082c7",
+  "package_version": "1.0.0",
+  "kind": "map",
+  "display_name": "CARLA Town 10 HD",
+  "content_root": "/Game/PedestrianMaps/Town10HD_Opt",
+  "client_level": "/Game/PedestrianMaps/Town10HD_Opt/Town10HD_Opt_f5a5917a5f1c",
+  "changelog": "Pedestrian 1.1 package for the CARLA 0.9.15 Town10HD map.",
+  "attributions": "CARLA simulator content, CARLA 0.9.15.",
+  "preview_materials": false
+}
