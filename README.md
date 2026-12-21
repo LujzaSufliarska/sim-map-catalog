@@ -4,7 +4,7 @@ Browse [the available maps](https://lujzasufliarska.github.io/sim-map-catalog/).
 
 ## Download the Pedestrian client
 
-- [Windows x64](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-windows-x86_64) — Download the full ZIP, extract it, and run `start_pedestrian.cmd`. The ZIP includes the client and both common PAKs.
+- [Windows x64](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1-windows-x86_64) — Download the application ZIP and both shared PAKs from the release. Extract the ZIP, place the PAKs in `WindowsNoEditor/Pedestrian/Content/Paks/`, and run `start_pedestrian.cmd`.
 - [Linux x64 preview](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-linux-x86_64) — Download and extract both ZIPs into the same folder. Run `sh start_pedestrian.sh`. The launcher verifies and assembles the included Town10HD PAK on the first run.
 
 ## Connect
@@ -17,7 +17,7 @@ Browse [the available maps](https://lujzasufliarska.github.io/sim-map-catalog/).
 https://lujzasufliarska.github.io/sim-map-catalog/catalog.json
 ```
 
-Town10HD is the CARLA test map. FIIT Height in the public catalog currently has a Windows map PAK.
+Town01–Town07 and Town10HD have Windows packages for client 1.1. FIIT Height remains available for the older Windows client release and can coexist in the same catalog.
 
 ## Release a new map
 
