@@ -4,7 +4,7 @@ Browse [the available maps](https://lujzasufliarska.github.io/sim-map-catalog/).
 
 ## Download the Pedestrian client
 
-- [Windows x64](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1-windows-x86_64) — Download the application ZIP and both shared PAKs from the release. Extract the ZIP, place the PAKs in `WindowsNoEditor/Pedestrian/Content/Paks/`, and run `start_pedestrian.cmd`.
+- [Windows x64](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1-windows-x86_64) — For the easiest install, download the `Full.zip`, extract it, and run `start_pedestrian.cmd`. The smaller application ZIP and two shared PAKs are also available for incremental updates.
 - [Linux x64 preview](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-linux-x86_64) — Download and extract both ZIPs into the same folder. Run `sh start_pedestrian.sh`. The launcher verifies and assembles the included Town10HD PAK on the first run.
 
 ## Connect
