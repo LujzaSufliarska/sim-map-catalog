@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "client_release": "pedestrian-1.1",
+  "sdk_version": "1.0.0",
+  "engine": "4.26.2-15973114",
+  "carla_version": "0.9.15",
+  "platform": "Windows",
+  "architecture": "x86_64",
+  "dependencies": [
+    {
+      "map_id": "carla-static",
+      "map_revision": "883929337a41586ad65f",
+      "package_version": "1.0.1"
+    }
+  ],
+  "files": [
+    {
+      "name": "FIIT-Height-Windows-001.zip",
+      "url": "https://github.com/LujzaSufliarska/sim-map-catalog/releases/download/FIIT-Height-fiit-height-54370c6a1cfe-0.1.5-Windows-x86_64/FIIT-Height-Windows-001.zip",
+      "bytes": 214537889,
+      "sha256": "c222ce2a3900519a5fbff7a4eea0dc9c5bfe0dddbcc12fc197a2cd414f4f68e1",
+      "payload": {
+        "name": "FIIT-Height-Windows-001.pak",
+        "bytes": 214537737,
+        "sha256": "2de05464931c46338039b3a5edd6403d9b68f590d9be68a4bd5adb1018caa440"
+      }
+    }
+  ],
+  "map_id": "FIIT-Height",
+  "map_revision": "fiit-height-54370c6a1cfe",
+  "package_version": "0.1.5",
+  "kind": "map",
+  "display_name": "FIIT Height (material preview)",
+  "content_root": "/Game/FIIT-Height",
+  "client_level": "/Game/FIIT-Height/PedestrianMaps/FIIT_Height_cfec2ea84da7",
+  "changelog": "Rebuilt the FIIT Height material preview for the pedestrian 1.1 base client.",
+  "attributions": "Terrain: DMR 5.0, ÚGKK SR, CC BY 4.0\r\nRoof textures: Ortofotomozaika SR, ÚGKK SR, CC BY 4.0\r\nRoads, buildings, footpaths, land cover, trees, barriers and street furniture: © OpenStreetMap contributors, ODbL\r\nHeight offset: CARLA Z + 133.67 m = altitude above sea level (Bpv)",
+  "preview_materials": true
+}

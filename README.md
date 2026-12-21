@@ -17,7 +17,7 @@ Browse [the available maps](https://lujzasufliarska.github.io/sim-map-catalog/).
 https://lujzasufliarska.github.io/sim-map-catalog/catalog.json
 ```
 
-Town01–Town07 and Town10HD have Windows packages for client 1.1. FIIT Height remains available for the older Windows client release and can coexist in the same catalog.
+FIIT Height, Town01–Town07 and Town10HD have Windows packages for client 1.1. Older package revisions remain available in the same catalog.
 
 ## Release a new map
 
