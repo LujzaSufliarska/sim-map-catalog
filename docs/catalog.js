@@ -5,6 +5,7 @@ const list = document.querySelector("#map-list");
 const template = document.querySelector("#map-card");
 const sharedList = document.querySelector("#shared-list");
 const sharedTemplate = document.querySelector("#shared-card");
+const sharedMapFilter = document.querySelector("#shared-map-filter");
 const count = document.querySelector("#result-count");
 const message = document.querySelector("#catalog-message");
 const search = document.querySelector("#map-search");
@@ -18,6 +19,9 @@ const dateTime = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium", timeStyle: "short", timeZone: "UTC"
 });
 let maps = [];
+let currentMapPackages = [];
+let currentSharedPackages = [];
+let mapDetails = {};
 let packageRecords = new Map();
 
 address.value = catalogUrl.href;
@@ -69,6 +73,17 @@ function latestPackageVersions(items) {
     const key = [item.map_id, item.map_revision, item.platform, item.architecture].join("|");
     const current = latest.get(key);
     if (!current || versionCompare(item, current) < 0) latest.set(key, item);
+  }
+  return [...latest.values()];
+}
+
+function latestMapPackages(items) {
+  const latest = new Map();
+  for (const item of items) {
+    const current = latest.get(item.map_id);
+    const sameRevision = current && item.map_revision === current.map_revision;
+    const newerRevision = current && (item.published_at || "").localeCompare(current.published_at || "") > 0;
+    if (!current || (sameRevision ? versionCompare(item, current) < 0 : newerRevision)) latest.set(item.map_id, item);
   }
   return [...latest.values()];
 }
@@ -160,7 +175,7 @@ function mapCard(group) {
   const dependencyNote = card.querySelector(".map-dependencies");
   if (required.length) {
     const names = [...new Set(required.map(item => item.display_name))];
-    dependencyNote.textContent = "Uses " + names.join(" and ") + " from the shared section above. Installed only when missing.";
+    dependencyNote.textContent = "Uses " + names.join(" and ") + " from the shared section above.";
   } else {
     dependencyNote.hidden = true;
   }
@@ -199,12 +214,10 @@ function sharedCard(item, mapPackages, details) {
     details[map.map_id]?.title || map.display_name))];
   card.querySelector("h3").textContent = usedBy.length === 1
     ? usedBy[0] + " shared assets" : usedBy.length > 1 ? "CARLA towns shared assets" : item.display_name;
-  const description = usedBy.length === 1
-    ? "A dedicated compatibility asset set for " + usedBy[0] + ". "
-    : usedBy.length > 1 ? "Common meshes, materials and textures reused by " + usedBy.join(", ") + ". "
-      : "Preserved for an older compatible map release. ";
-  card.querySelector(".shared-description").textContent = description +
-    "The Pedestrian client verifies and installs this content automatically when it is missing.";
+  card.querySelector(".shared-description").textContent = usedBy.length === 1
+    ? "A dedicated compatibility asset set for " + usedBy[0] + "."
+    : usedBy.length > 1 ? "Common meshes, materials and textures reused by " + usedBy.join(", ") + "."
+      : "Preserved for an older compatible map release.";
 
   const releases = card.querySelector(".release-list");
   const compatibility = document.createElement("p");
@@ -212,6 +225,21 @@ function sharedCard(item, mapPackages, details) {
   releases.append(compatibility);
   appendFiles(releases, files);
   return card;
+}
+
+function renderShared() {
+  const selectedMap = sharedMapFilter.value;
+  const requiredBy = selectedMap ? currentMapPackages.filter(item => item.map_id === selectedMap) : currentMapPackages;
+  const requiredKeys = new Set(requiredBy.flatMap(item => item.dependencies.map(dep =>
+    identity(dep, item.platform, item.architecture))));
+  const visible = currentSharedPackages.filter(item => requiredKeys.has(identity(item, item.platform, item.architecture)));
+  sharedList.replaceChildren(...visible.map(item => sharedCard(item, currentMapPackages, mapDetails)));
+  if (!visible.length) {
+    const empty = document.createElement("p");
+    empty.className = "shared-loading";
+    empty.textContent = "This map has no separate shared package.";
+    sharedList.append(empty);
+  }
 }
 
 function render() {
@@ -224,6 +252,7 @@ function render() {
   if (!matches.length) message.textContent = query ? "No maps match your search." : "This catalog has no map packages.";
 }
 search.addEventListener("input", render);
+sharedMapFilter.addEventListener("change", renderShared);
 
 Promise.all([
   fetch(catalogUrl, { cache: "no-store" }).then(response => {
@@ -246,10 +275,18 @@ Promise.all([
   const title = group => group.details.title || group.versions[0].display_name;
   maps = [...grouped.values()].sort((a, b) => title(a).localeCompare(title(b)));
   maps.forEach(group => group.versions.sort(versionCompare));
-  const shared = latestPackageVersions(catalog.packages.filter(item => item.kind === "shared")).sort((a, b) =>
+  currentMapPackages = latestMapPackages(mapPackages);
+  currentSharedPackages = latestPackageVersions(catalog.packages.filter(item => item.kind === "shared")).sort((a, b) =>
     (b.client_release === "pedestrian-1.1") - (a.client_release === "pedestrian-1.1") ||
     (b.published_at || "").localeCompare(a.published_at || ""));
-  sharedList.replaceChildren(...shared.map(item => sharedCard(item, mapPackages, details)));
+  mapDetails = details;
+  for (const group of maps) {
+    const option = document.createElement("option");
+    option.value = group.id;
+    option.textContent = title(group);
+    sharedMapFilter.append(option);
+  }
+  renderShared();
   render();
 }).catch(() => {
   count.textContent = "Catalog unavailable";
