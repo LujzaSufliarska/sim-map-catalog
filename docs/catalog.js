@@ -198,11 +198,11 @@ function render() {
 search.addEventListener("input", render);
 
 Promise.all([
-  fetch(catalogUrl).then(response => {
+  fetch(catalogUrl, { cache: "no-store" }).then(response => {
     if (!response.ok) throw new Error("Catalog request failed");
     return response.json();
   }),
-  fetch("map-details.json").then(response => response.ok ? response.json() : {}).catch(() => ({}))
+  fetch("map-details.json", { cache: "no-store" }).then(response => response.ok ? response.json() : {}).catch(() => ({}))
 ]).then(([catalog, details]) => {
   if (catalog.schema_version !== 1 || !Array.isArray(catalog.packages)) throw new Error("Unsupported catalog");
   packageRecords = new Map(catalog.packages.map(item => [identity(item, item.platform, item.architecture), item]));

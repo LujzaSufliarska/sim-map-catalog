@@ -64,12 +64,13 @@ button { border: 0; border-radius: 6px; cursor: pointer; }
 #copy-status:empty { display: none; }
 #copy-status { color: var(--muted); font-size: .8rem; }
 
-.shared-library { padding: 32px 0; border-top: 1px solid var(--line); }
+.shared-library { padding: 32px 0 52px; border-top: 1px solid var(--line); }
 .shared-header { display: grid; grid-template-columns: minmax(0, .8fr) minmax(280px, 1.2fr); gap: 30px; align-items: end; margin-bottom: 20px; }
 .shared-header h2, .library h2 { font-size: clamp(1.6rem, 3.6vw, 2.45rem); letter-spacing: -.055em; }
 .shared-header > p { color: var(--muted); line-height: 1.6; max-width: 62ch; }
 .eyebrow { color: var(--accent); margin-bottom: 7px; font-size: .73rem; font-weight: 720; letter-spacing: .08em; text-transform: uppercase; }
 .shared-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 14px; }
+.shared-loading { color: var(--muted); }
 .shared-card { background: linear-gradient(135deg, #1d2c2a, var(--panel)); border: 1px solid #40564f; border-radius: 12px; padding: 18px; min-width: 0; }
 .shared-card h3 { font-size: 1.2rem; letter-spacing: -.035em; }
 .shared-description { color: var(--muted); margin-top: 8px; line-height: 1.55; min-height: 3.1em; }
