@@ -3,13 +3,19 @@
 const catalogUrl = new URL("catalog.json", document.baseURI);
 const list = document.querySelector("#map-list");
 const template = document.querySelector("#map-card");
+const sharedList = document.querySelector("#shared-list");
+const sharedTemplate = document.querySelector("#shared-card");
 const count = document.querySelector("#result-count");
 const message = document.querySelector("#catalog-message");
 const search = document.querySelector("#map-search");
 const address = document.querySelector("#catalog-url");
 const copyStatus = document.querySelector("#copy-status");
 const number = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
+const dateTime = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "UTC"
+});
 let maps = [];
+let packageRecords = new Map();
 
 address.value = catalogUrl.href;
 document.querySelector("#copy-url").addEventListener("click", async () => {
@@ -50,15 +56,55 @@ function versionCompare(a, b) {
   return a.map_revision.localeCompare(b.map_revision);
 }
 
-function releaseFiles(item, records) {
-  const dependencies = item.dependencies.map(dep => records.get(identity(dep, item.platform, item.architecture)));
+function packageFiles(item) {
   const files = new Map();
-  for (const pkg of [item, ...dependencies]) {
-    for (const file of pkg?.files ?? []) {
-      if (!files.has(file.sha256)) files.set(file.sha256, { ...file, shared: pkg !== item });
-    }
+  for (const file of item.files ?? []) {
+    if (!files.has(file.sha256)) files.set(file.sha256, file);
   }
   return [...files.values()];
+}
+
+function dependencies(item) {
+  return item.dependencies.map(dep => packageRecords.get(identity(dep, item.platform, item.architecture))).filter(Boolean);
+}
+
+function formatTimestamp(value) {
+  if (!value) return "Not recorded";
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.valueOf()) ? "Invalid date" : dateTime.format(parsed) + " UTC";
+}
+
+function setTimestamp(element, value) {
+  element.textContent = formatTimestamp(value);
+  if (value) element.dateTime = value;
+}
+
+function appendFiles(container, files) {
+  const list = document.createElement("ul");
+  for (const file of files) {
+    const row = document.createElement("li");
+    const url = assetUrl(file.url);
+    const label = url ? document.createElement("a") : document.createElement("span");
+    if (url) label.href = url;
+    label.textContent = file.name;
+    row.append(label, " · " + fileSize(file.bytes));
+    list.append(row);
+  }
+  container.append(list);
+}
+
+function downloadFiles(files) {
+  for (const file of files) {
+    const url = assetUrl(file.url);
+    if (!url) continue;
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+  }
 }
 
 function mapCard(group) {
@@ -83,7 +129,17 @@ function mapCard(group) {
     group.details.description || selected.changelog || "Downloadable pedestrian map.";
   card.querySelector(".revision").textContent = selected.map_revision;
   card.querySelector(".version").textContent = "v" + selected.package_version;
-  card.querySelector(".size").textContent = fileSize(selected.downloadFiles.reduce((sum, file) => sum + file.bytes, 0));
+  card.querySelector(".size").textContent = fileSize(packageFiles(selected).reduce((sum, file) => sum + file.bytes, 0));
+  setTimestamp(card.querySelector(".built"), selected.built_at);
+  setTimestamp(card.querySelector(".published"), selected.published_at);
+  const required = dependencies(selected);
+  const dependencyNote = card.querySelector(".map-dependencies");
+  if (required.length) {
+    const names = [...new Set(required.map(item => item.display_name))];
+    dependencyNote.textContent = "Uses " + names.join(" and ") + " from the shared section above. Installed only when missing.";
+  } else {
+    dependencyNote.hidden = true;
+  }
   const releases = card.querySelector(".release-list");
   for (const item of group.versions) {
     const heading = document.createElement("h4");
@@ -91,18 +147,42 @@ function mapCard(group) {
     const compatibility = document.createElement("p");
     compatibility.textContent =
       item.platform + " " + item.architecture + " · " + item.client_release + " · SDK " + item.sdk_version;
-    const files = document.createElement("ul");
-    for (const file of item.downloadFiles) {
-      const row = document.createElement("li");
-      const url = assetUrl(file.url);
-      const label = url ? document.createElement("a") : document.createElement("span");
-      if (url) label.href = url;
-      label.textContent = file.name;
-      row.append(label, " · " + fileSize(file.bytes) + (file.shared ? " · shared" : ""));
-      files.append(row);
-    }
-    releases.append(heading, compatibility, files);
+    const dates = document.createElement("p");
+    dates.className = "release-dates";
+    dates.textContent = "Built " + formatTimestamp(item.built_at) + " · Published " + formatTimestamp(item.published_at);
+    releases.append(heading, compatibility, dates);
+    appendFiles(releases, packageFiles(item));
   }
+  return card;
+}
+
+function sharedCard(item, mapPackages, details) {
+  const card = sharedTemplate.content.cloneNode(true);
+  card.querySelector("h3").textContent = item.display_name;
+  card.querySelector(".platform").textContent = item.platform + " · " + item.architecture;
+  card.querySelector(".revision").textContent = item.map_revision;
+  card.querySelector(".version").textContent = "v" + item.package_version;
+  const files = packageFiles(item);
+  card.querySelector(".size").textContent = fileSize(files.reduce((sum, file) => sum + file.bytes, 0));
+  const download = card.querySelector(".download-all");
+  download.textContent = files.length === 1 ? "Download shared file" : "Download all " + files.length + " shared files";
+  download.addEventListener("click", () => downloadFiles(files));
+  setTimestamp(card.querySelector(".built"), item.built_at);
+  setTimestamp(card.querySelector(".published"), item.published_at);
+
+  const key = identity(item, item.platform, item.architecture);
+  const usedBy = [...new Set(mapPackages.filter(map => map.dependencies.some(dep =>
+    identity(dep, map.platform, map.architecture) === key)).map(map =>
+    details[map.map_id]?.title || map.display_name))];
+  const description = usedBy.length ? "Used by " + usedBy.join(", ") + ". " : "Preserved for an older compatible map release. ";
+  card.querySelector(".shared-description").textContent = description +
+    "The Pedestrian client verifies and installs this content automatically when it is missing.";
+
+  const releases = card.querySelector(".release-list");
+  const compatibility = document.createElement("p");
+  compatibility.textContent = item.client_release + " · SDK " + item.sdk_version + " · " + item.engine;
+  releases.append(compatibility);
+  appendFiles(releases, files);
   return card;
 }
 
@@ -125,18 +205,23 @@ Promise.all([
   fetch("map-details.json").then(response => response.ok ? response.json() : {}).catch(() => ({}))
 ]).then(([catalog, details]) => {
   if (catalog.schema_version !== 1 || !Array.isArray(catalog.packages)) throw new Error("Unsupported catalog");
-  const records = new Map(catalog.packages.map(item => [identity(item, item.platform, item.architecture), item]));
+  packageRecords = new Map(catalog.packages.map(item => [identity(item, item.platform, item.architecture), item]));
   const grouped = new Map();
+  const mapPackages = catalog.packages.filter(item => item.kind === "map");
   for (const item of catalog.packages) {
     if (item.kind !== "map") continue;
     if (!grouped.has(item.map_id)) {
       grouped.set(item.map_id, { id: item.map_id, details: details[item.map_id] || {}, versions: [] });
     }
-    grouped.get(item.map_id).versions.push({ ...item, downloadFiles: releaseFiles(item, records) });
+    grouped.get(item.map_id).versions.push(item);
   }
   const title = group => group.details.title || group.versions[0].display_name;
   maps = [...grouped.values()].sort((a, b) => title(a).localeCompare(title(b)));
   maps.forEach(group => group.versions.sort(versionCompare));
+  const shared = catalog.packages.filter(item => item.kind === "shared").sort((a, b) =>
+    (b.client_release === "pedestrian-1.1") - (a.client_release === "pedestrian-1.1") ||
+    (b.published_at || "").localeCompare(a.published_at || ""));
+  sharedList.replaceChildren(...shared.map(item => sharedCard(item, mapPackages, details)));
   render();
 }).catch(() => {
   count.textContent = "Catalog unavailable";

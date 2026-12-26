@@ -27,6 +27,16 @@
         <span id="copy-status" role="status"></span>
       </div>
     </section>
+    <section class="shared-library" aria-labelledby="shared-title">
+      <div class="shared-header">
+        <div>
+          <p class="eyebrow">Installed once · reused by maps</p>
+          <h2 id="shared-title">Shared CARLA content</h2>
+        </div>
+        <p>These archives contain common CARLA meshes, materials, textures and cooked asset data. The Pedestrian client downloads only a missing compatible set and reuses it across maps.</p>
+      </div>
+      <div id="shared-list" class="shared-grid" aria-live="polite"></div>
+    </section>
     <section class="library" aria-labelledby="maps-title">
       <div class="library-header">
         <div><h2 id="maps-title">Available maps</h2><p id="result-count" aria-live="polite">Loading map catalog…</p></div>
@@ -49,10 +59,29 @@
         <dl class="map-facts">
           <div><dt>Map revision</dt><dd class="revision"></dd></div>
           <div><dt>Package</dt><dd class="version"></dd></div>
-          <div><dt>Download with dependencies</dt><dd class="size"></dd></div>
+          <div><dt>Map download</dt><dd class="size"></dd></div>
+          <div><dt>Built</dt><dd><time class="built"></time></dd></div>
+          <div><dt>Published</dt><dd><time class="published"></time></dd></div>
         </dl>
-        <details class="releases"><summary>Versions &amp; files</summary><div class="release-list"></div></details>
+        <p class="map-dependencies"></p>
+        <details class="releases"><summary>Versions &amp; map files</summary><div class="release-list"></div></details>
       </div>
+    </article>
+  </template>
+  <template id="shared-card">
+    <article class="shared-card">
+      <div class="map-heading"><h3></h3><span class="platform"></span></div>
+      <p class="shared-description"></p>
+      <dl class="map-facts">
+        <div><dt>Revision</dt><dd class="revision"></dd></div>
+        <div><dt>Package</dt><dd class="version"></dd></div>
+        <div><dt>Download</dt><dd class="size"></dd></div>
+        <div><dt>Built</dt><dd><time class="built"></time></dd></div>
+        <div><dt>Published</dt><dd><time class="published"></time></dd></div>
+      </dl>
+      <button class="download-all" type="button">Download all shared files</button>
+      <p class="download-note">Your browser may ask permission to download multiple files.</p>
+      <details class="releases"><summary>Shared files</summary><div class="release-list"></div></details>
     </article>
   </template>
 </body>

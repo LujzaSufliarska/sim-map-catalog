@@ -35,5 +35,7 @@
   "client_level": "/Game/FIIT-Height/PedestrianMaps/FIIT_Height_cfec2ea84da7",
   "changelog": "Rebuilt the FIIT Height material preview for the pedestrian 1.1 base client.",
   "attributions": "Terrain: DMR 5.0, ÚGKK SR, CC BY 4.0\r\nRoof textures: Ortofotomozaika SR, ÚGKK SR, CC BY 4.0\r\nRoads, buildings, footpaths, land cover, trees, barriers and street furniture: © OpenStreetMap contributors, ODbL\r\nHeight offset: CARLA Z + 133.67 m = altitude above sea level (Bpv)",
-  "preview_materials": true
+  "preview_materials": true,
+  "built_at": "2026-12-21T05:52:46Z",
+  "published_at": "2026-12-21T05:56:39Z"
 }

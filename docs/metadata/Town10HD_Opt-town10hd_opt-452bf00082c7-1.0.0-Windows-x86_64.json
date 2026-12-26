@@ -35,5 +35,7 @@
   "client_level": "/Game/PedestrianMaps/Town10HD_Opt/Town10HD_Opt_f5a5917a5f1c",
   "changelog": "Pedestrian 1.1 package for the CARLA 0.9.15 Town10HD map.",
   "attributions": "CARLA simulator content, CARLA 0.9.15.",
-  "preview_materials": false
+  "preview_materials": false,
+  "built_at": "2026-12-20T17:07:10Z",
+  "published_at": "2026-12-20T22:19:45Z"
 }

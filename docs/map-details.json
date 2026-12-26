@@ -6,10 +6,60 @@
     "preview_fit": "contain",
     "alt": "FIIT Height road network drawn from the source OpenDRIVE map"
   },
+  "Town01": {
+    "title": "CARLA Town 01",
+    "description": "A compact rectangular road grid with a shared pedestrian package for the CARLA 0.9.15 map.",
+    "preview": "previews/town01.png",
+    "preview_fit": "contain",
+    "alt": "Town01 road network drawn from the source OpenDRIVE map"
+  },
+  "Town02": {
+    "title": "CARLA Town 02",
+    "description": "A small urban test grid with broad perimeter roads and connected interior blocks.",
+    "preview": "previews/town02.png",
+    "preview_fit": "contain",
+    "alt": "Town02 road network drawn from the source OpenDRIVE map"
+  },
+  "Town03": {
+    "title": "CARLA Town 03",
+    "description": "A denser town layout with roundabouts, curved approaches and varied intersections.",
+    "preview": "previews/town03.png",
+    "preview_fit": "contain",
+    "alt": "Town03 road network drawn from the source OpenDRIVE map"
+  },
+  "Town04": {
+    "title": "CARLA Town 04",
+    "description": "A large highway-oriented map with looping ramps and a compact urban district.",
+    "preview": "previews/town04.png",
+    "preview_fit": "contain",
+    "alt": "Town04 road network drawn from the source OpenDRIVE map"
+  },
+  "Town05": {
+    "title": "CARLA Town 05",
+    "description": "A regular city grid with perimeter roads and multiple connected intersections.",
+    "preview": "previews/town05.png",
+    "preview_fit": "contain",
+    "alt": "Town05 road network drawn from the source OpenDRIVE map"
+  },
+  "Town06": {
+    "title": "CARLA Town 06",
+    "description": "A long highway test environment with ramps, loops and crossing connections.",
+    "preview": "previews/town06.png",
+    "preview_fit": "contain",
+    "alt": "Town06 road network drawn from the source OpenDRIVE map"
+  },
+  "Town07": {
+    "title": "CARLA Town 07",
+    "description": "An asymmetric urban network with local streets, curves and a small roundabout.",
+    "preview": "previews/town07.png",
+    "preview_fit": "contain",
+    "alt": "Town07 road network drawn from the source OpenDRIVE map"
+  },
   "Town10HD_Opt": {
-    "title": "Town10HD",
+    "title": "CARLA Town 10 HD",
     "description": "The CARLA downtown streets used for pedestrian connection, spawn and walking tests.",
     "preview": "previews/town10hd.png",
-    "alt": "Sidewalk and city streets of Town10HD in the packaged client"
+    "preview_fit": "contain",
+    "alt": "Town10HD road network drawn from the source OpenDRIVE map"
   }
 }

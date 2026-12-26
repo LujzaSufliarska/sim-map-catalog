@@ -20,5 +20,7 @@
   "display_name": "Shared CARLA assets",
   "content_root": "/Game/Carla",
   "map_revision": "883929337a41586ad65f",
-  "package_version": "1.0.0"
+  "package_version": "1.0.0",
+  "built_at": "2026-12-09T21:25:32Z",
+  "published_at": "2026-12-10T08:47:20Z"
 }

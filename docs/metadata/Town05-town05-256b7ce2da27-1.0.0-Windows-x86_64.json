@@ -35,5 +35,7 @@
   "client_level": "/Game/PedestrianMaps/Town05/Town05_73e6cf81398e",
   "changelog": "Initial pedestrian package for the CARLA 0.9.15 Town05 map.",
   "attributions": "CARLA simulator content, CARLA 0.9.15.",
-  "preview_materials": false
+  "preview_materials": false,
+  "built_at": "2026-12-20T16:53:23Z",
+  "published_at": "2026-12-20T22:19:42Z"
 }

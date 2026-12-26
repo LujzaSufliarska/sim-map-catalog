@@ -33,7 +33,9 @@
       "client_level": "/Game/FIIT-Height/PedestrianMaps/FIIT_Height_cfec2ea84da7",
       "changelog": "Rebuilt the FIIT Height material preview for the existing server map revision.",
       "attributions": "Terrain: DMR 5.0, ÚGKK SR, CC BY 4.0\r\nRoof textures: Ortofotomozaika SR, ÚGKK SR, CC BY 4.0\r\nRoads, buildings, footpaths, land cover, trees, barriers and street furniture: © OpenStreetMap contributors, ODbL\r\nHeight offset: CARLA Z + 133.67 m = altitude above sea level (Bpv)",
-      "preview_materials": true
+      "preview_materials": true,
+      "built_at": "2026-12-10T20:11:06Z",
+      "published_at": "2026-12-10T20:17:40Z"
     },
     {
       "schema_version": 1,
@@ -72,7 +74,9 @@
       "client_level": "/Game/FIIT-Height/PedestrianMaps/FIIT_Height_cfec2ea84da7",
       "changelog": "Rebuilt the FIIT Height material preview for the pedestrian 1.1 base client.",
       "attributions": "Terrain: DMR 5.0, ÚGKK SR, CC BY 4.0\r\nRoof textures: Ortofotomozaika SR, ÚGKK SR, CC BY 4.0\r\nRoads, buildings, footpaths, land cover, trees, barriers and street furniture: © OpenStreetMap contributors, ODbL\r\nHeight offset: CARLA Z + 133.67 m = altitude above sea level (Bpv)",
-      "preview_materials": true
+      "preview_materials": true,
+      "built_at": "2026-12-21T05:52:46Z",
+      "published_at": "2026-12-21T05:56:39Z"
     },
     {
       "schema_version": 1,
@@ -111,7 +115,9 @@
       "client_level": "/Game/PedestrianMaps/Town01/Town01_713fae5276bb",
       "changelog": "Initial pedestrian package for the official CARLA 0.9.15 Town01 map.",
       "attributions": "CARLA simulator environment assets. See the CARLA assets license.",
-      "preview_materials": false
+      "preview_materials": false,
+      "built_at": "2026-12-19T21:30:33Z",
+      "published_at": "2026-12-20T22:19:38Z"
     },
     {
       "schema_version": 1,
@@ -150,7 +156,9 @@
       "client_level": "/Game/PedestrianMaps/Town02/Town02_e8f400c1db49",
       "changelog": "Initial pedestrian package for the CARLA 0.9.15 Town02 map.",
       "attributions": "CARLA simulator content, CARLA 0.9.15.",
-      "preview_materials": false
+      "preview_materials": false,
+      "built_at": "2026-12-20T10:27:28Z",
+      "published_at": "2026-12-20T22:19:39Z"
     },
     {
       "schema_version": 1,
@@ -189,7 +197,9 @@
       "client_level": "/Game/PedestrianMaps/Town03/Town03_d51486d2eeb3",
       "changelog": "Initial pedestrian package for the CARLA 0.9.15 Town03 map.",
       "attributions": "CARLA simulator content, CARLA 0.9.15.",
-      "preview_materials": false
+      "preview_materials": false,
+      "built_at": "2026-12-20T16:48:48Z",
+      "published_at": "2026-12-20T22:19:40Z"
     },
     {
       "schema_version": 1,
@@ -228,7 +238,9 @@
       "client_level": "/Game/PedestrianMaps/Town04/Town04_b1668cf8348e",
       "changelog": "Initial pedestrian package for the CARLA 0.9.15 Town04 map.",
       "attributions": "CARLA simulator content, CARLA 0.9.15.",
-      "preview_materials": false
+      "preview_materials": false,
+      "built_at": "2026-12-20T16:51:26Z",
+      "published_at": "2026-12-20T22:19:41Z"
     },
     {
       "schema_version": 1,
@@ -267,7 +279,9 @@
       "client_level": "/Game/PedestrianMaps/Town05/Town05_73e6cf81398e",
       "changelog": "Initial pedestrian package for the CARLA 0.9.15 Town05 map.",
       "attributions": "CARLA simulator content, CARLA 0.9.15.",
-      "preview_materials": false
+      "preview_materials": false,
+      "built_at": "2026-12-20T16:53:23Z",
+      "published_at": "2026-12-20T22:19:42Z"
     },
     {
       "schema_version": 1,
@@ -306,7 +320,9 @@
       "client_level": "/Game/PedestrianMaps/Town06/Town06_0b1234abacf6",
       "changelog": "Initial pedestrian package for the CARLA 0.9.15 Town06 map.",
       "attributions": "CARLA simulator content, CARLA 0.9.15.",
-      "preview_materials": false
+      "preview_materials": false,
+      "built_at": "2026-12-20T16:55:21Z",
+      "published_at": "2026-12-20T22:19:43Z"
     },
     {
       "schema_version": 1,
@@ -345,7 +361,9 @@
       "client_level": "/Game/PedestrianMaps/Town07/Town07_902aa9640780",
       "changelog": "Initial pedestrian package for the CARLA 0.9.15 Town07 map.",
       "attributions": "CARLA simulator content, CARLA 0.9.15.",
-      "preview_materials": false
+      "preview_materials": false,
+      "built_at": "2026-12-20T16:57:14Z",
+      "published_at": "2026-12-20T22:19:44Z"
     },
     {
       "schema_version": 1,
@@ -383,7 +401,9 @@
         }
       ],
       "changelog": "First standalone package of the existing pedestrian test level.",
-      "attributions": "CARLA simulator environment assets. See the CARLA assets license."
+      "attributions": "CARLA simulator environment assets. See the CARLA assets license.",
+      "built_at": "2026-12-10T07:32:27Z",
+      "published_at": "2026-12-10T08:47:16Z"
     },
     {
       "schema_version": 1,
@@ -422,7 +442,9 @@
       "client_level": "/Game/PedestrianMaps/Town10HD_Opt/Town10HD_Opt_f5a5917a5f1c",
       "changelog": "Pedestrian 1.1 package for the CARLA 0.9.15 Town10HD map.",
       "attributions": "CARLA simulator content, CARLA 0.9.15.",
-      "preview_materials": false
+      "preview_materials": false,
+      "built_at": "2026-12-20T17:07:10Z",
+      "published_at": "2026-12-20T22:19:45Z"
     },
     {
       "schema_version": 1,
@@ -446,7 +468,9 @@
       "display_name": "Shared CARLA assets",
       "content_root": "/Game/Carla",
       "map_revision": "883929337a41586ad65f",
-      "package_version": "1.0.0"
+      "package_version": "1.0.0",
+      "built_at": "2026-12-09T21:25:32Z",
+      "published_at": "2026-12-10T08:47:20Z"
     },
     {
       "schema_version": 1,
@@ -475,7 +499,9 @@
             "sha256": "9b934f96d0d83e6b7aa1a0400f701197c2c81fc8278b3223600f50af19ed31bf"
           }
         }
-      ]
+      ],
+      "built_at": "2026-12-21T05:54:46Z",
+      "published_at": "2026-12-21T05:56:42Z"
     },
     {
       "schema_version": 1,
@@ -526,7 +552,9 @@
             "sha256": "b649c8e081a10c703c7ddd0d6ebea68a0b9c612ee3b85bcac2d32d209ac20443"
           }
         }
-      ]
+      ],
+      "built_at": "2026-12-20T22:03:32Z",
+      "published_at": "2026-12-20T22:19:37Z"
     },
     {
       "schema_version": 1,
@@ -556,7 +584,9 @@
           "bytes": 588255492,
           "sha256": "59d49eadb851033908413c23a638de9987bd4a1ac378d58e25a9d62cf33116be"
         }
-      ]
+      ],
+      "built_at": "2026-12-10T07:32:27Z",
+      "published_at": "2026-12-10T08:49:26Z"
     }
   ]
 }
