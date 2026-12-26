@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse downloadable AIL DrivingSim pedestrian worlds and their compatible map releases.">
   <title>Pedestrian Map Catalog · AIL DrivingSim</title>
-  <link rel="stylesheet" href="style.css?v=20261226-2">
-  <script src="catalog.js?v=20261226-2" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261226-3">
+  <script src="catalog.js?v=20261226-3" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -52,7 +52,7 @@
   </footer>
   <template id="map-card">
     <article class="map-card">
-      <div class="map-image"><img loading="lazy" decoding="async" hidden></div>
+      <button class="map-image" type="button"><img loading="lazy" decoding="async" hidden></button>
       <div class="map-body">
         <div class="map-heading"><h3></h3><span class="platform"></span></div>
         <p class="map-description"></p>
@@ -84,5 +84,12 @@
       <details class="releases"><summary>Shared files</summary><div class="release-list"></div></details>
     </article>
   </template>
+  <dialog id="map-preview" class="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-heading">
+      <h2 id="preview-title"></h2>
+      <button id="preview-close" type="button" aria-label="Close map preview">Close</button>
+    </div>
+    <img id="preview-image" alt="">
+  </dialog>
 </body>
 </html>

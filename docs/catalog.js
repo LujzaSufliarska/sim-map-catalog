@@ -10,6 +10,9 @@ const message = document.querySelector("#catalog-message");
 const search = document.querySelector("#map-search");
 const address = document.querySelector("#catalog-url");
 const copyStatus = document.querySelector("#copy-status");
+const previewDialog = document.querySelector("#map-preview");
+const previewTitle = document.querySelector("#preview-title");
+const previewImage = document.querySelector("#preview-image");
 const number = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
 const dateTime = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium", timeStyle: "short", timeZone: "UTC"
@@ -27,6 +30,10 @@ document.querySelector("#copy-url").addEventListener("click", async () => {
     address.select();
     copyStatus.textContent = "Copy the selected URL.";
   }
+});
+document.querySelector("#preview-close").addEventListener("click", () => previewDialog.close());
+previewDialog.addEventListener("click", event => {
+  if (event.target === previewDialog) previewDialog.close();
 });
 
 const identity = (item, platform, architecture) =>
@@ -54,6 +61,16 @@ function versionCompare(a, b) {
     if (left[i] !== right[i]) return right[i] - left[i];
   }
   return a.map_revision.localeCompare(b.map_revision);
+}
+
+function latestPackageVersions(items) {
+  const latest = new Map();
+  for (const item of items) {
+    const key = [item.map_id, item.map_revision, item.platform, item.architecture].join("|");
+    const current = latest.get(key);
+    if (!current || versionCompare(item, current) < 0) latest.set(key, item);
+  }
+  return [...latest.values()];
 }
 
 function packageFiles(item) {
@@ -119,6 +136,13 @@ function mapCard(group) {
     if (group.details.preview_fit === "contain") image.style.objectFit = "contain";
     image.alt = group.details.alt || displayName + " in the Pedestrian client";
     image.hidden = false;
+    frame.setAttribute("aria-label", "Open " + displayName + " map preview");
+    frame.addEventListener("click", () => {
+      previewTitle.textContent = displayName;
+      previewImage.src = preview;
+      previewImage.alt = image.alt;
+      previewDialog.showModal();
+    });
     image.addEventListener("error", () => { frame.hidden = true; });
   } else {
     frame.hidden = true;
@@ -158,10 +182,9 @@ function mapCard(group) {
 
 function sharedCard(item, mapPackages, details) {
   const card = sharedTemplate.content.cloneNode(true);
-  card.querySelector("h3").textContent = item.display_name;
   card.querySelector(".platform").textContent = item.platform + " · " + item.architecture;
   card.querySelector(".revision").textContent = item.map_revision;
-  card.querySelector(".version").textContent = "v" + item.package_version;
+  card.querySelector(".version").textContent = "v" + item.package_version + " · latest";
   const files = packageFiles(item);
   card.querySelector(".size").textContent = fileSize(files.reduce((sum, file) => sum + file.bytes, 0));
   const download = card.querySelector(".download-all");
@@ -174,7 +197,12 @@ function sharedCard(item, mapPackages, details) {
   const usedBy = [...new Set(mapPackages.filter(map => map.dependencies.some(dep =>
     identity(dep, map.platform, map.architecture) === key)).map(map =>
     details[map.map_id]?.title || map.display_name))];
-  const description = usedBy.length ? "Used by " + usedBy.join(", ") + ". " : "Preserved for an older compatible map release. ";
+  card.querySelector("h3").textContent = usedBy.length === 1
+    ? usedBy[0] + " shared assets" : usedBy.length > 1 ? "CARLA towns shared assets" : item.display_name;
+  const description = usedBy.length === 1
+    ? "A dedicated compatibility asset set for " + usedBy[0] + ". "
+    : usedBy.length > 1 ? "Common meshes, materials and textures reused by " + usedBy.join(", ") + ". "
+      : "Preserved for an older compatible map release. ";
   card.querySelector(".shared-description").textContent = description +
     "The Pedestrian client verifies and installs this content automatically when it is missing.";
 
@@ -218,7 +246,7 @@ Promise.all([
   const title = group => group.details.title || group.versions[0].display_name;
   maps = [...grouped.values()].sort((a, b) => title(a).localeCompare(title(b)));
   maps.forEach(group => group.versions.sort(versionCompare));
-  const shared = catalog.packages.filter(item => item.kind === "shared").sort((a, b) =>
+  const shared = latestPackageVersions(catalog.packages.filter(item => item.kind === "shared")).sort((a, b) =>
     (b.client_release === "pedestrian-1.1") - (a.client_release === "pedestrian-1.1") ||
     (b.published_at || "").localeCompare(a.published_at || ""));
   sharedList.replaceChildren(...shared.map(item => sharedCard(item, mapPackages, details)));
