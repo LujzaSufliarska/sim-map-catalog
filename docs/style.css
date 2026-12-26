@@ -74,8 +74,9 @@ button { border: 0; border-radius: 6px; cursor: pointer; }
 .shared-header { display: grid; grid-template-columns: minmax(0, .8fr) minmax(280px, 1.2fr); gap: 30px; align-items: end; margin-bottom: 20px; }
 .shared-header h2, .library h2 { font-size: clamp(1.6rem, 3.6vw, 2.45rem); letter-spacing: -.055em; }
 .shared-header > p { color: var(--muted); line-height: 1.6; max-width: 62ch; }
-.shared-filter { display: grid; grid-template-columns: auto minmax(210px, 320px); align-items: center; gap: 12px; margin-bottom: 20px; }
-.shared-filter select { width: 100%; padding: 9px 36px 9px 11px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.catalog-filters { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 20px; }
+.catalog-filters select { width: min(100%, 260px); padding: 9px 36px 9px 11px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.catalog-filters #platform-filter { width: min(100%, 160px); }
 .eyebrow { color: var(--accent); margin-bottom: 7px; font-size: .73rem; font-weight: 720; letter-spacing: .08em; text-transform: uppercase; }
 .shared-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 14px; }
 .shared-loading { color: var(--muted); }
@@ -103,7 +104,7 @@ button { border: 0; border-radius: 6px; cursor: pointer; }
 .map-image:hover::after, .map-image:focus-visible::after { opacity: 1; }
 .map-body { padding: 20px; }
 .map-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
-.map-heading h3 { font-size: clamp(1.5rem, 4vw, 2.05rem); letter-spacing: -.055em; }
+.map-heading h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.08; letter-spacing: -.05em; }
 .platform { margin-top: 3px; border: 1px solid #536a62; border-radius: 20px; padding: 4px 8px; color: #d9e8d1; font-size: .7rem; white-space: nowrap; }
 .map-description { color: var(--muted); margin-top: 8px; line-height: 1.55; min-height: 3.1em; }
 .map-facts { margin: 17px 0 0; display: grid; gap: 10px; }
@@ -116,6 +117,7 @@ dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-size: .8rem; fo
 .release-list h4 { margin: 12px 0 6px; overflow-wrap: anywhere; }
 .release-list p { font-size: .83rem; color: var(--muted); line-height: 1.55; }
 .release-list .release-dates { margin-top: 3px; font-size: .75rem; }
+.release-list .release-revision { overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
 .release-list ul { margin: 8px 0 12px; padding-left: 18px; }
 .release-list li { padding: 3px 0; overflow-wrap: anywhere; font-size: .83rem; }
 .release-list a { color: var(--accent); }
@@ -138,7 +140,8 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 32px; display: flex;
   .masthead { min-height: 60px; }
   .intro { grid-template-columns: 1fr; gap: 24px; padding-bottom: 28px; }
   .shared-header { grid-template-columns: 1fr; gap: 10px; }
-  .shared-filter { grid-template-columns: 1fr; gap: 6px; }
+  .catalog-filters { justify-content: stretch; }
+  .catalog-filters select, .catalog-filters #platform-filter { width: 100%; }
   .library-header { flex-direction: column; align-items: stretch; }
   .map-body { padding: 16px; }
   footer { flex-direction: column; }

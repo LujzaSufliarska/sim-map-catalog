@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse downloadable AIL DrivingSim pedestrian worlds and their compatible map releases.">
   <title>Pedestrian Map Catalog · AIL DrivingSim</title>
-  <link rel="stylesheet" href="style.css?v=20261226-4">
-  <script src="catalog.js?v=20261226-4" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261226-5">
+  <script src="catalog.js?v=20261226-5" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -38,9 +38,9 @@
         </div>
         <p>These archives contain common CARLA meshes, materials, textures and cooked asset data. The Pedestrian client automatically verifies and installs only missing compatible packages, then reuses them across maps.</p>
       </div>
-      <div class="shared-filter">
-        <label for="shared-map-filter">Show shared packages for</label>
-        <select id="shared-map-filter"><option value="">All current maps</option></select>
+      <div class="catalog-filters" aria-label="Catalog filters">
+        <select id="platform-filter" aria-label="Operating system"></select>
+        <select id="shared-map-filter" aria-label="Map"><option value="">All maps</option></select>
       </div>
       <div id="shared-list" class="shared-grid" aria-live="polite"><p class="shared-loading">Loading shared packages…</p></div>
     </section>

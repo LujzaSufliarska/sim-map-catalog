@@ -6,6 +6,7 @@ const template = document.querySelector("#map-card");
 const sharedList = document.querySelector("#shared-list");
 const sharedTemplate = document.querySelector("#shared-card");
 const sharedMapFilter = document.querySelector("#shared-map-filter");
+const platformFilter = document.querySelector("#platform-filter");
 const count = document.querySelector("#result-count");
 const message = document.querySelector("#catalog-message");
 const search = document.querySelector("#map-search");
@@ -80,10 +81,11 @@ function latestPackageVersions(items) {
 function latestMapPackages(items) {
   const latest = new Map();
   for (const item of items) {
-    const current = latest.get(item.map_id);
+    const key = [item.map_id, item.platform, item.architecture].join("|");
+    const current = latest.get(key);
     const sameRevision = current && item.map_revision === current.map_revision;
     const newerRevision = current && (item.published_at || "").localeCompare(current.published_at || "") > 0;
-    if (!current || (sameRevision ? versionCompare(item, current) < 0 : newerRevision)) latest.set(item.map_id, item);
+    if (!current || (sameRevision ? versionCompare(item, current) < 0 : newerRevision)) latest.set(key, item);
   }
   return [...latest.values()];
 }
@@ -182,14 +184,17 @@ function mapCard(group) {
   const releases = card.querySelector(".release-list");
   for (const item of group.versions) {
     const heading = document.createElement("h4");
-    heading.textContent = "v" + item.package_version + " · " + item.map_revision;
+    heading.textContent = "Package v" + item.package_version;
+    const revision = document.createElement("p");
+    revision.className = "release-revision";
+    revision.textContent = "Map revision " + item.map_revision;
     const compatibility = document.createElement("p");
     compatibility.textContent =
       item.platform + " " + item.architecture + " · " + item.client_release + " · SDK " + item.sdk_version;
     const dates = document.createElement("p");
     dates.className = "release-dates";
     dates.textContent = "Built " + formatTimestamp(item.built_at) + " · Published " + formatTimestamp(item.published_at);
-    releases.append(heading, compatibility, dates);
+    releases.append(heading, revision, compatibility, dates);
     appendFiles(releases, packageFiles(item));
   }
   return card;
@@ -229,11 +234,12 @@ function sharedCard(item, mapPackages, details) {
 
 function renderShared() {
   const selectedMap = sharedMapFilter.value;
-  const requiredBy = selectedMap ? currentMapPackages.filter(item => item.map_id === selectedMap) : currentMapPackages;
+  const platformMaps = currentMapPackages.filter(item => item.platform === platformFilter.value);
+  const requiredBy = selectedMap ? platformMaps.filter(item => item.map_id === selectedMap) : platformMaps;
   const requiredKeys = new Set(requiredBy.flatMap(item => item.dependencies.map(dep =>
     identity(dep, item.platform, item.architecture))));
   const visible = currentSharedPackages.filter(item => requiredKeys.has(identity(item, item.platform, item.architecture)));
-  sharedList.replaceChildren(...visible.map(item => sharedCard(item, currentMapPackages, mapDetails)));
+  sharedList.replaceChildren(...visible.map(item => sharedCard(item, platformMaps, mapDetails)));
   if (!visible.length) {
     const empty = document.createElement("p");
     empty.className = "shared-loading";
@@ -242,10 +248,24 @@ function renderShared() {
   }
 }
 
+function renderMapFilter() {
+  const selected = sharedMapFilter.value;
+  const available = new Set(currentMapPackages.filter(item => item.platform === platformFilter.value).map(item => item.map_id));
+  sharedMapFilter.replaceChildren(new Option("All maps", ""));
+  for (const group of maps.filter(item => available.has(item.id))) {
+    const option = document.createElement("option");
+    option.value = group.id;
+    option.textContent = group.details.title || group.versions[0].display_name;
+    sharedMapFilter.append(option);
+  }
+  if (available.has(selected)) sharedMapFilter.value = selected;
+}
+
 function render() {
   const query = search.value.trim().toLocaleLowerCase();
-  const matches = maps.filter(map => [map.id, map.details.title, ...map.versions.flatMap(item =>
-    [item.display_name, item.map_revision, item.platform])].filter(Boolean).join(" ").toLocaleLowerCase().includes(query));
+  const matches = maps.map(map => ({ ...map, versions: map.versions.filter(item => item.platform === platformFilter.value) }))
+    .filter(map => map.versions.length && [map.id, map.details.title, ...map.versions.flatMap(item =>
+      [item.display_name, item.map_revision, item.platform])].filter(Boolean).join(" ").toLocaleLowerCase().includes(query));
   list.replaceChildren(...matches.map(mapCard));
   count.textContent = matches.length === 1 ? "1 map" : matches.length + " maps";
   message.hidden = matches.length !== 0;
@@ -253,6 +273,11 @@ function render() {
 }
 search.addEventListener("input", render);
 sharedMapFilter.addEventListener("change", renderShared);
+platformFilter.addEventListener("change", () => {
+  renderMapFilter();
+  renderShared();
+  render();
+});
 
 Promise.all([
   fetch(catalogUrl, { cache: "no-store" }).then(response => {
@@ -280,12 +305,15 @@ Promise.all([
     (b.client_release === "pedestrian-1.1") - (a.client_release === "pedestrian-1.1") ||
     (b.published_at || "").localeCompare(a.published_at || ""));
   mapDetails = details;
-  for (const group of maps) {
+  const platforms = [...new Set(mapPackages.map(item => item.platform))].sort();
+  for (const platform of platforms) {
     const option = document.createElement("option");
-    option.value = group.id;
-    option.textContent = title(group);
-    sharedMapFilter.append(option);
+    option.value = platform;
+    option.textContent = platform;
+    platformFilter.append(option);
   }
+  if (platforms.includes("Windows")) platformFilter.value = "Windows";
+  renderMapFilter();
   renderShared();
   render();
 }).catch(() => {
