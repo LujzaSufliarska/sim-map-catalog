@@ -234,7 +234,7 @@ function sharedCard(item, mapPackages, details) {
 
 function renderShared() {
   const selectedMap = sharedMapFilter.value;
-  const platformMaps = currentMapPackages.filter(item => item.platform === platformFilter.value);
+  const platformMaps = currentMapPackages.filter(item => !platformFilter.value || item.platform === platformFilter.value);
   const requiredBy = selectedMap ? platformMaps.filter(item => item.map_id === selectedMap) : platformMaps;
   const requiredKeys = new Set(requiredBy.flatMap(item => item.dependencies.map(dep =>
     identity(dep, item.platform, item.architecture))));
@@ -250,7 +250,7 @@ function renderShared() {
 
 function renderMapFilter() {
   const selected = sharedMapFilter.value;
-  const available = new Set(currentMapPackages.filter(item => item.platform === platformFilter.value).map(item => item.map_id));
+  const available = new Set(currentMapPackages.filter(item => !platformFilter.value || item.platform === platformFilter.value).map(item => item.map_id));
   sharedMapFilter.replaceChildren(new Option("All maps", ""));
   for (const group of maps.filter(item => available.has(item.id))) {
     const option = document.createElement("option");
@@ -263,8 +263,10 @@ function renderMapFilter() {
 
 function render() {
   const query = search.value.trim().toLocaleLowerCase();
-  const matches = maps.map(map => ({ ...map, versions: map.versions.filter(item => item.platform === platformFilter.value) }))
-    .filter(map => map.versions.length && [map.id, map.details.title, ...map.versions.flatMap(item =>
+  const matches = maps.map(map => ({ ...map, versions: map.versions.filter(item =>
+    !platformFilter.value || item.platform === platformFilter.value) }))
+    .filter(map => map.versions.length && (!sharedMapFilter.value || map.id === sharedMapFilter.value)
+      && [map.id, map.details.title, ...map.versions.flatMap(item =>
       [item.display_name, item.map_revision, item.platform])].filter(Boolean).join(" ").toLocaleLowerCase().includes(query));
   list.replaceChildren(...matches.map(mapCard));
   count.textContent = matches.length === 1 ? "1 map" : matches.length + " maps";
@@ -272,7 +274,10 @@ function render() {
   if (!matches.length) message.textContent = query ? "No maps match your search." : "This catalog has no map packages.";
 }
 search.addEventListener("input", render);
-sharedMapFilter.addEventListener("change", renderShared);
+sharedMapFilter.addEventListener("change", () => {
+  renderShared();
+  render();
+});
 platformFilter.addEventListener("change", () => {
   renderMapFilter();
   renderShared();
@@ -312,7 +317,6 @@ Promise.all([
     option.textContent = platform;
     platformFilter.append(option);
   }
-  if (platforms.includes("Windows")) platformFilter.value = "Windows";
   renderMapFilter();
   renderShared();
   render();

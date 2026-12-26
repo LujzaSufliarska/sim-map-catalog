@@ -8,7 +8,7 @@
   "architecture": "x86_64",
   "kind": "map",
   "map_id": "Town10HD_Opt",
-  "map_revision": "carla-0.9.15-c5101a5-Town10HD-v1",
+  "map_revision": "town10hd-opt-c5101a5-v1",
   "package_version": "1.0.0",
   "display_name": "Town10HD",
   "content_root": "/Game/TrafficVR/Worlds",
