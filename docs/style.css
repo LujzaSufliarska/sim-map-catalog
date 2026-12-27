@@ -41,6 +41,7 @@ button, input, select { font: inherit; }
 }
 .brand-mark::before { width: 7px; left: 3px; }
 .brand-mark::after { width: 3px; left: 15px; opacity: .7; }
+.masthead nav { display: flex; gap: 20px; align-items: center; }
 .quiet-link { color: var(--muted); font-size: .88rem; text-decoration: none; }
 .quiet-link:hover, footer a:hover { color: var(--accent); }
 
@@ -72,7 +73,7 @@ button { border: 0; border-radius: 6px; cursor: pointer; }
 
 .shared-library { padding: 32px 0 52px; border-top: 1px solid var(--line); }
 .shared-header { margin-bottom: 18px; }
-.shared-header h2, .library h2 { font-size: clamp(1.6rem, 3.6vw, 2.45rem); letter-spacing: -.055em; }
+.shared-header h2, .library h2, .faq h2 { font-size: clamp(1.6rem, 3.6vw, 2.45rem); letter-spacing: -.055em; }
 .shared-header > p { margin-top: 11px; color: var(--muted); line-height: 1.6; max-width: 78ch; }
 .catalog-filters { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 20px; }
 .catalog-filters select { width: min(100%, 260px); padding: 9px 36px 9px 11px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
@@ -136,11 +137,25 @@ dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-size: .8rem; fo
 .map-dependencies[hidden] { display: none; }
 .map-facts time { white-space: normal; }
 .catalog-message { color: var(--muted); padding: 20px 0; }
+.help-link, .answer a { color: var(--accent); text-underline-offset: .2em; }
+.releases .help-link { font-size: .85rem; }
+.faq { border-top: 1px solid var(--line); padding: 32px 0 50px; }
+.faq h2 { margin-bottom: 20px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 17px 0; font-weight: 650; line-height: 1.45; }
+.faq summary::marker, .faq summary:hover, .faq details[open] summary { color: var(--accent); }
+.answer { max-width: 80ch; padding-bottom: 22px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; scroll-margin-top: 5rem; }
+.answer strong, .answer code { color: var(--text); }
+.answer p + p, .answer ul { margin-top: 12px; }
+.answer ul { padding-left: 1.4em; margin-bottom: 12px; }
 footer { border-top: 1px solid var(--line); padding: 20px 0 32px; display: flex; gap: 16px; justify-content: space-between; color: var(--muted); font-size: .79rem; }
 
 @media (max-width: 700px) {
   .masthead, main, footer { width: calc(100% - 36px); }
-  .masthead { min-height: 60px; }
+  .masthead { min-height: 60px; gap: 10px; flex-wrap: wrap; padding-block: 12px; }
+  .masthead nav { gap: 14px; }
+  .masthead .link-prefix { display: none; }
   .intro { grid-template-columns: 1fr; gap: 24px; padding-bottom: 28px; }
   .catalog-filters { justify-content: stretch; }
   .catalog-filters select, .catalog-filters #platform-filter { width: 100%; }
