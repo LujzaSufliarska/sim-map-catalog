@@ -4,12 +4,12 @@ Browse [the available maps](https://lujzasufliarska.github.io/sim-map-catalog/).
 
 ## Download the Pedestrian client
 
-- [Windows x64](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1-windows-x86_64) — For the easiest install, download the `Full.zip`, extract it, and run `start_pedestrian.cmd`. The smaller application ZIP and two shared PAKs are also available for incremental updates.
+- [Windows x64 1.1.1](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.1-windows-x86_64) — Download both `Full.zip` parts and `assemble_pedestrian_1.1.1.cmd` into one folder. Run the assembler, extract the verified ZIP, then run `start_pedestrian.cmd`.
 - [Linux x64 preview](https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-linux-x86_64) — Download and extract both ZIPs into the same folder. Run `sh start_pedestrian.sh`. The launcher verifies and assembles the included Town10HD PAK on the first run.
 
 ## Connect
 
-1. On Windows, open **Browse maps**, enter the catalog URL below, and choose **Refresh maps**. The Linux preview includes Town10HD.
+1. On Windows, open **Browse maps**. The client loads the configured catalog automatically; use **Catalog settings** only to change its URL. Choose **Refresh maps** after a change. The Linux preview includes Town10HD.
 2. When the driver starts a simulator drive, enter the bridge address and port and choose **Check connection**.
 3. Install the requested compatible map if prompted. Choose a spawn and select **Connect**.
 
