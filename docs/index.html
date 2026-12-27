@@ -69,12 +69,19 @@
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
       <details open>
-        <summary>How do I install the two-part Windows client?</summary>
+        <summary>How do I install the Pedestrian client on Windows?</summary>
         <div class="answer">
+          <p>Open the <a href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.2-windows-x86_64">Windows release on GitHub</a> and look under <strong>Assets</strong>. GitHub requires each file to be smaller than 2 GiB, so larger client ZIPs are split into numbered parts.</p>
+          <p><strong>One ZIP file</strong></p>
           <ol>
-            <li>Open the <a href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.2-windows-x86_64">Windows 1.1.2 release on GitHub</a>. Under <strong>Assets</strong>, save both archive parts (<code>.zip.001</code> and <code>.zip.002</code>) and <code>assemble_pedestrian_1.1.2.cmd</code> in one folder.</li>
-            <li>Run <code>assemble_pedestrian_1.1.2.cmd</code>. It joins both parts and verifies the archive.</li>
-            <li>Extract <code>Pedestrian-1.1.2-Windows-x86_64-Full.zip</code> into a new folder. Run <code>start_pedestrian.cmd</code> from that folder.</li>
+            <li>Download the Windows client <code>.zip</code> file. Skip the <strong>Source code</strong> downloads.</li>
+            <li>Extract the ZIP into a new folder and run <code>start_pedestrian.cmd</code> from the extracted folder.</li>
+          </ol>
+          <p><strong>Multiple ZIP parts</strong></p>
+          <ol>
+            <li>Save all numbered parts (<code>.zip.001</code>, <code>.zip.002</code> and any others) and the <code>.cmd</code> file whose name starts with <code>assemble_pedestrian</code> in the same folder. Keep the original filenames.</li>
+            <li>Run the <code>assemble_pedestrian</code> command file. It joins the parts and verifies the ZIP.</li>
+            <li>Extract the resulting ZIP into a new folder and run <code>start_pedestrian.cmd</code> from the extracted folder.</li>
           </ol>
         </div>
       </details>
