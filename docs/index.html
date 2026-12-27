@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse downloadable AIL DrivingSim pedestrian worlds and their compatible map releases.">
   <title>Pedestrian Map Catalog · AIL DrivingSim</title>
-  <link rel="stylesheet" href="style.css?v=20261227-3">
+  <link rel="stylesheet" href="style.css?v=20261227-4">
   <script src="catalog.js?v=20261226-7" defer></script>
 </head>
 <body>
@@ -20,18 +20,26 @@
     <section class="intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Pedestrian<br>Map Catalog</h1>
-        <p><strong>We recommend downloading maps in the Pedestrian client.</strong> On Windows, select <b>Check connection</b>, open <b>Browse maps</b> and choose <b>Download server map</b>. The client installs the matching map and shared assets.</p>
-        <div class="client-downloads" aria-label="Download the Pedestrian client">
-          <a class="client-download primary" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.2-windows-x86_64"><strong>Download for Windows</strong><span>Pedestrian client 1.1.2 · x86_64 ↗</span></a>
-          <a class="client-download" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-linux-x86_64"><strong>Download for Linux</strong><span>Preview · x86_64 ↗</span></a>
+        <p class="catalog-description">Preview maps for AIL DrivingSim, compare versions and find the files for your server.</p>
+        <a class="browse-maps" href="#maps-title">Browse available maps <span aria-hidden="true">↓</span></a>
+        <div class="catalog-address">
+          <label for="catalog-url">Catalog URL for the Pedestrian client</label>
+          <input id="catalog-url" readonly spellcheck="false">
+          <button id="copy-url" type="button">Copy catalog URL</button>
+          <span id="copy-status" role="status"></span>
         </div>
       </div>
-      <div class="catalog-address">
-        <label for="catalog-url">Catalog URL for the Pedestrian client</label>
-        <input id="catalog-url" readonly spellcheck="false">
-        <button id="copy-url" type="button">Copy catalog URL</button>
-        <span id="copy-status" role="status"></span>
-      </div>
+      <section class="client-panel" aria-labelledby="client-title">
+        <p class="eyebrow">Desktop app</p>
+        <h2 id="client-title">Pedestrian client</h2>
+        <p class="client-description">Connect to the driver’s simulator and walk through the same map as a pedestrian.</p>
+        <div class="client-downloads" role="group" aria-label="Download the Pedestrian client">
+          <a class="client-download primary" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.2-windows-x86_64"><strong>Download client for Windows</strong><span>1.1.2 · x86_64 ↗</span></a>
+          <a class="client-download" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-linux-x86_64"><strong>Download client for Linux</strong><span>Preview · x86_64 ↗</span></a>
+          <button class="client-download" type="button" disabled><strong>Download client for macOS</strong><span>Not available</span></button>
+        </div>
+        <p class="map-install"><strong>We recommend downloading maps in the Pedestrian client.</strong> On Windows, select <b>Check connection</b>, open <b>Browse maps</b> and choose <b>Download server map</b>. The client installs the matching map and shared assets.</p>
+      </section>
     </section>
     <section class="shared-library" aria-labelledby="shared-title">
       <div class="shared-header">
