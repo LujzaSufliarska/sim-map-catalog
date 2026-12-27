@@ -12,7 +12,7 @@ Browse [the available maps](https://lujzasufliarska.github.io/sim-map-catalog/).
 1. Launch the Pedestrian client. The Linux preview includes Town10HD.
 2. When the driver starts a simulator drive, enter the bridge address and port and choose **Check connection**.
 3. On Windows, open **Browse maps** and select **Download server map** if prompted. Choose a spawn and select **Connect**.
-4. If the download fails, follow the [browser ZIP instructions](https://lujzasufliarska.github.io/sim-map-catalog/#faq).
+4. If the download fails, follow the [browser ZIP instructions](https://lujzasufliarska.github.io/sim-map-catalog/#download-location).
 
 ```text
 https://lujzasufliarska.github.io/sim-map-catalog/catalog.json
