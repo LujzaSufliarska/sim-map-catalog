@@ -30,7 +30,7 @@
   "map_revision": "town01-2b29babed7fc",
   "package_version": "1.0.0",
   "kind": "map",
-  "display_name": "Town01",
+  "display_name": "CARLA Town 01",
   "content_root": "/Game/PedestrianMaps/Town01",
   "client_level": "/Game/PedestrianMaps/Town01/Town01_713fae5276bb",
   "changelog": "Initial pedestrian package for the official CARLA 0.9.15 Town01 map.",

@@ -10,6 +10,7 @@ const platformFilter = document.querySelector("#platform-filter");
 const count = document.querySelector("#result-count");
 const message = document.querySelector("#catalog-message");
 const search = document.querySelector("#map-search");
+const mapPlatformFilter = document.querySelector("#map-platform-filter");
 const address = document.querySelector("#catalog-url");
 const copyStatus = document.querySelector("#copy-status");
 const previewDialog = document.querySelector("#map-preview");
@@ -279,6 +280,13 @@ sharedMapFilter.addEventListener("change", () => {
   render();
 });
 platformFilter.addEventListener("change", () => {
+  mapPlatformFilter.value = platformFilter.value;
+  renderMapFilter();
+  renderShared();
+  render();
+});
+mapPlatformFilter.addEventListener("change", () => {
+  platformFilter.value = mapPlatformFilter.value;
   renderMapFilter();
   renderShared();
   render();
@@ -316,6 +324,7 @@ Promise.all([
     option.value = platform;
     option.textContent = platform;
     platformFilter.append(option);
+    mapPlatformFilter.append(option.cloneNode(true));
   }
   renderMapFilter();
   renderShared();
