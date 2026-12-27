@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse downloadable AIL DrivingSim pedestrian worlds and their compatible map releases.">
   <title>Pedestrian Map Catalog · AIL DrivingSim</title>
-  <link rel="stylesheet" href="style.css?v=20261227-2">
+  <link rel="stylesheet" href="style.css?v=20261227-3">
   <script src="catalog.js?v=20261226-7" defer></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
         <h1 id="page-title">Pedestrian<br>Map Catalog</h1>
         <p><strong>We recommend downloading maps in the Pedestrian client.</strong> On Windows, select <b>Check connection</b>, open <b>Browse maps</b> and choose <b>Download server map</b>. The client installs the matching map and shared assets.</p>
         <div class="client-downloads" aria-label="Download the Pedestrian client">
-          <a class="client-download primary" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.1-windows-x86_64"><strong>Download for Windows</strong><span>Pedestrian client 1.1.1 · x86_64 ↗</span></a>
+          <a class="client-download primary" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.2-windows-x86_64"><strong>Download for Windows</strong><span>Pedestrian client 1.1.2 · x86_64 ↗</span></a>
           <a class="client-download" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-linux-x86_64"><strong>Download for Linux</strong><span>Preview · x86_64 ↗</span></a>
         </div>
       </div>
@@ -61,37 +61,49 @@
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
       <details open>
-        <summary>Where do I put map and shared asset ZIPs I downloaded in my browser?</summary>
+        <summary>What if the Pedestrian client can’t download a map?</summary>
         <div class="answer" id="download-location">
-          <p>On Windows, leave the ZIPs in your <strong>Downloads</strong> folder. Keep the original filenames and leave the archives zipped.</p>
-          <p><strong>Windows 1.1.1 from this site</strong> cannot import those ZIPs. Select <strong>Check connection</strong>, then open <strong>Browse maps</strong> and select <strong>Download server map</strong>. The client downloads the files it needs.</p>
-          <p><strong>If your client has the Downloads option</strong>, open <strong>Browse maps</strong>, expand <strong>Catalog settings</strong> and select <strong>Use matching ZIPs from Downloads first</strong>. Choose <strong>Download server map</strong> or <strong>Download selected maps</strong>. The client verifies the ZIPs and downloads any missing or mismatched files.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Which map version matches my server?</summary>
-        <div class="answer">
-          <p>Select <strong>Check connection</strong> in the client. The bridge reports the required map revision. Use <strong>Download server map</strong> to let the client choose a compatible package. For manual downloads, match the revision under <strong>Versions &amp; map files</strong> in <a href="#maps-title">Available maps</a>.</p>
-        </div>
-      </details>
-      <details>
-        <summary>How do I know the map is installed?</summary>
-        <div class="answer">
-          <p>In <strong>Browse maps</strong>, set <strong>Show</strong> to <strong>Installed</strong>. Check the revision beside the map name. If the server still requests a map, select <strong>Check connection</strong> again and compare the required revision.</p>
-          <p>Windows stores verified packages in <code>%LOCALAPPDATA%\Pedestrian\MapPackages\v1</code>. The client manages this folder. Leave browser downloads in <strong>Downloads</strong>.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Why does the catalog load but a download fails?</summary>
-        <div class="answer">
-          <p>The catalog loads from GitHub Pages. Map files come from GitHub Releases. Try a file link under <strong>Versions &amp; map files</strong> on the same computer and network. If the browser also fails, check whether your network allows GitHub release downloads.</p>
-          <p>If only the client fails, retry the download and note the filename and any HTTP code. On Windows, the client log is in <code>WindowsNoEditor\Pedestrian\Saved\Logs\Pedestrian.log</code> inside the extracted client folder.</p>
+          <p>If the download fails in the Windows client, you can download the ZIPs from this catalog and let the client install them.</p>
+          <ol>
+            <li>On this page, go to <a href="#maps-title">Available maps</a>. Find your map, expand <strong>Versions &amp; map files</strong> on its card and download the ZIP for the revision your server requires.</li>
+            <li>In <a href="#shared-title">Shared CARLA content</a>, select the same map in the map filter. Download all the shared files listed for it.</li>
+            <li>Keep the ZIPs in your Windows <strong>Downloads</strong> folder with their original filenames. Leave them zipped.</li>
+            <li>In the client, open <strong>Browse maps</strong>. Select <strong>Catalog settings</strong> next to <strong>Refresh maps</strong> and enable <strong>Use matching ZIPs from Downloads first</strong>.</li>
+            <li>Select <strong>Download server map</strong>. If you’re browsing without a server, select the map and choose <strong>Download selected maps</strong>.</li>
+          </ol>
+          <p>The client checks the ZIPs and downloads only missing or mismatched files.</p>
         </div>
       </details>
       <details>
         <summary>How do I install the two-part Windows client?</summary>
         <div class="answer">
-          <p>Save three files in one folder. You need both archive parts (<code>.zip.001</code> and <code>.zip.002</code>) and <code>assemble_pedestrian_1.1.1.cmd</code>. Run the assembler, extract the ZIP it creates and launch <code>start_pedestrian.cmd</code>. Only the client archive needs assembly.</p>
+          <ol>
+            <li>Open the <a href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.2-windows-x86_64">Windows 1.1.2 release on GitHub</a>. Under <strong>Assets</strong>, save both archive parts (<code>.zip.001</code> and <code>.zip.002</code>) and <code>assemble_pedestrian_1.1.2.cmd</code> in one folder.</li>
+            <li>Run <code>assemble_pedestrian_1.1.2.cmd</code>. It joins both parts and verifies the archive.</li>
+            <li>Extract <code>Pedestrian-1.1.2-Windows-x86_64-Full.zip</code> into a new folder. Run <code>start_pedestrian.cmd</code> from that folder.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>Which map version matches my server?</summary>
+        <div class="answer">
+          <p>Select <strong>Check connection</strong> in the client. The bridge reports the required map revision. Open <strong>Browse maps</strong> and choose <strong>Download server map</strong> to install a compatible version and its shared assets.</p>
+          <p>To find a specific map, enter its name or revision in the search field to the right of the filters. <strong>Update all</strong>, beside the download buttons below the list, updates installed maps within their existing revisions.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I know the map is installed?</summary>
+        <div class="answer">
+          <p>Open <strong>Browse maps</strong> in the client. Open the <strong>Show</strong> filter above the map list and select <strong>Installed</strong>. Check the revision under the map name against the one your server requires.</p>
+          <p>The Windows client stores verified packages (map and shared asset files whose size and SHA-256 checksum match the catalog) in <code>%LOCALAPPDATA%\Pedestrian\MapPackages\v1</code>. It reuses these files across sessions and compatible maps to avoid downloading the same data again.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why does the catalog load when a map download fails?</summary>
+        <div class="answer">
+          <p>GitHub Pages hosts this catalog. GitHub Releases hosts the files. Your network may allow access to one but block the other.</p>
+          <p>On the same computer and network, go to <a href="#maps-title">Available maps</a> on this page. Expand <strong>Versions &amp; map files</strong> on your map’s card and try a file link. If the browser also fails, check whether your network allows GitHub release downloads.</p>
+          <p>If only the client fails, note the filename and any HTTP code in the red error message. The Windows log is in <code>WindowsNoEditor\Pedestrian\Saved\Logs\Pedestrian.log</code> inside the extracted client folder.</p>
         </div>
       </details>
     </section>
