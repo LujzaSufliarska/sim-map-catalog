@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse downloadable AIL DrivingSim pedestrian worlds and their compatible map releases.">
   <title>Pedestrian Map Catalog · AIL DrivingSim</title>
-  <link rel="stylesheet" href="style.css?v=20261227-1">
+  <link rel="stylesheet" href="style.css?v=20261227-2">
   <script src="catalog.js?v=20261226-7" defer></script>
 </head>
 <body>
@@ -20,7 +20,7 @@
     <section class="intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Pedestrian<br>Map Catalog</h1>
-        <p>Browse walks for AIL DrivingSim. Use the same catalog in the Pedestrian client to install the revision required by your bridge.</p>
+        <p><strong>We recommend downloading maps in the Pedestrian client.</strong> On Windows, select <b>Check connection</b>, open <b>Browse maps</b> and choose <b>Download server map</b>. The client installs the matching map and shared assets.</p>
         <div class="client-downloads" aria-label="Download the Pedestrian client">
           <a class="client-download primary" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1.1.1-windows-x86_64"><strong>Download for Windows</strong><span>Pedestrian client 1.1.1 · x86_64 ↗</span></a>
           <a class="client-download" href="https://github.com/LujzaSufliarska/sim-map-catalog/releases/tag/pedestrian-1-linux-x86_64"><strong>Download for Linux</strong><span>Preview · x86_64 ↗</span></a>
@@ -39,7 +39,7 @@
           <p class="eyebrow">Installed once · reused by maps</p>
           <h2 id="shared-title">Shared CARLA content</h2>
         </div>
-        <p>Maps share CARLA meshes, materials and textures. The client installs missing packages and reuses them across compatible maps. <a class="help-link" href="#download-location">Where do I save downloaded ZIPs?</a></p>
+        <p>Maps share CARLA meshes, materials and textures. The client installs missing packages and reuses them across compatible maps.</p>
       </div>
       <div class="catalog-filters" aria-label="Catalog filters">
         <select id="platform-filter" aria-label="Operating system"><option value="">All OS</option></select>
@@ -66,19 +66,6 @@
           <p>On Windows, leave the ZIPs in your <strong>Downloads</strong> folder. Keep the original filenames and leave the archives zipped.</p>
           <p><strong>Windows 1.1.1 from this site</strong> cannot import those ZIPs. Select <strong>Check connection</strong>, then open <strong>Browse maps</strong> and select <strong>Download server map</strong>. The client downloads the files it needs.</p>
           <p><strong>If your client has the Downloads option</strong>, open <strong>Browse maps</strong>, expand <strong>Catalog settings</strong> and select <strong>Use matching ZIPs from Downloads first</strong>. Choose <strong>Download server map</strong> or <strong>Download selected maps</strong>. The client verifies the ZIPs and downloads any missing or mismatched files.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Which files do I need for Town10HD?</summary>
-        <div class="answer">
-          <p>For Windows revision <code>town10hd-opt-452bf00082c7</code>, the map and its shared CARLA assets come in four ZIPs.</p>
-          <ul>
-            <li><code>Town10HD_Opt-Windows-001.zip</code></li>
-            <li><code>carla-static-Windows-001.zip</code></li>
-            <li><code>carla-static-Windows-002.zip</code></li>
-            <li><code>carla-static-Windows-003.zip</code></li>
-          </ul>
-          <p>Select <strong>CARLA Town 10 HD</strong> under <a href="#shared-title">Shared CARLA content</a> to find the matching set. Maps that use the same shared package can reuse it after installation.</p>
         </div>
       </details>
       <details>
@@ -127,7 +114,7 @@
           <div><dt>Published</dt><dd><time class="published"></time></dd></div>
         </dl>
         <p class="map-dependencies"></p>
-        <details class="releases"><summary>Versions &amp; map files</summary><div class="release-list"></div><a class="help-link" href="#download-location">Where do I save downloaded ZIPs?</a></details>
+        <details class="releases"><summary>Versions &amp; map files</summary><div class="release-list"></div></details>
       </div>
     </article>
   </template>
@@ -144,7 +131,7 @@
       </dl>
       <button class="download-all" type="button">Download all shared files</button>
       <p class="download-note">Your browser may ask permission to download multiple files.</p>
-      <details class="releases"><summary>Shared files</summary><div class="release-list"></div><a class="help-link" href="#download-location">Where do I save downloaded ZIPs?</a></details>
+      <details class="releases"><summary>Shared files</summary><div class="release-list"></div></details>
     </article>
   </template>
   <dialog id="map-preview" class="preview-dialog" aria-labelledby="preview-title">
