@@ -26,6 +26,13 @@ let currentSharedPackages = [];
 let mapDetails = {};
 let packageRecords = new Map();
 
+function collapseFaq() {
+  document.querySelectorAll("#faq details[open]").forEach(item => { item.open = false; });
+}
+
+window.addEventListener("pageshow", collapseFaq);
+document.querySelector('nav a[href="#faq"]').addEventListener("click", collapseFaq);
+
 address.value = catalogUrl.href;
 document.querySelector("#copy-url").addEventListener("click", async () => {
   try {
@@ -114,13 +121,22 @@ function setTimestamp(element, value) {
   if (value) element.dateTime = value;
 }
 
+function fileLink(url) {
+  const link = document.createElement("a");
+  link.href = url;
+  if (link.hostname === "github.com") {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  return link;
+}
+
 function appendFiles(container, files) {
   const list = document.createElement("ul");
   for (const file of files) {
     const row = document.createElement("li");
     const url = assetUrl(file.url);
-    const label = url ? document.createElement("a") : document.createElement("span");
-    if (url) label.href = url;
+    const label = url ? fileLink(url) : document.createElement("span");
     label.textContent = file.name;
     row.append(label, " · " + fileSize(file.bytes));
     list.append(row);
@@ -132,8 +148,9 @@ function downloadFiles(files) {
   for (const file of files) {
     const url = assetUrl(file.url);
     if (!url) continue;
-    const link = document.createElement("a");
-    link.href = url;
+    const link = fileLink(url);
+    // Browsers block multiple new tabs from one click. Keep batch downloads in place.
+    if (files.length > 1) link.removeAttribute("target");
     link.download = file.name;
     link.hidden = true;
     document.body.append(link);
